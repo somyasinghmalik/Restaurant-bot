@@ -27,6 +27,11 @@ async function sendMessage(to, text) {
     );
 }
 
+app.get("/", (req, res) => {
+    res.send("WhatsApp bot running");
+});
+console.log("NEW VERSION DEPLOYED");
+
 app.get("/webhook", (req, res) => {
 
     const VERIFY_TOKEN = "hello123";
@@ -52,7 +57,7 @@ app.post("/webhook", async (req, res) => {
         const from = message.from;
         const text = message.text?.body?.toLowerCase();
 
-        console.log("Message:", text);
+        console.log(text);
 
         if (text === "hi") {
 
@@ -82,7 +87,7 @@ app.post("/webhook", async (req, res) => {
 
             await sendMessage(
                 from,
-                "Thanks! Open menu:\nhttps://yourmenu.vercel.app"
+                "Thanks!\nOpen menu:\nhttps://yourmenu.vercel.app"
             );
         }
     }
@@ -90,6 +95,8 @@ app.post("/webhook", async (req, res) => {
     res.sendStatus(200);
 });
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log("Server running");
 });
